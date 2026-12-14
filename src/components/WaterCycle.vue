@@ -12,6 +12,7 @@
       :selected-level="selectedLevel"
       @zoom-in="zoomIn"
       @zoom-out="zoomOut"
+      @zoom-reset="resetZoom"
       @set-language="setLanguage"
       @set-interactive="setInteractive"
       @set-level="setLevel"
@@ -183,6 +184,18 @@ function zoomOut() {
   zoom.value = Math.max(zoom.value - 0.1, MIN_ZOOM)
   pan.value = clampPan(pan.value.x, pan.value.y)
 
+}
+
+// Return zoom and pan to their on-load values. The selected term is left alone.
+function resetZoom() {
+  zoom.value = 1
+  pan.value = { x: 0, y: 0 }
+  transformOrigin.value = 'center center'
+  // undo any native scroll from focusing a label (see panIntoView)
+  if (zoomContainer.value) {
+    zoomContainer.value.scrollLeft = 0
+    zoomContainer.value.scrollTop = 0
+  }
 }
 
 // zooming with drag to pan when zoomed in

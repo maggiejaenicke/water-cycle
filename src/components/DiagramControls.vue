@@ -30,6 +30,29 @@
         >
           −
         </button>
+        <button
+          class="button control-action control-small"
+          :aria-label="zoomResetLabel"
+          :title="zoomResetLabel"
+          @click="emit('zoom-reset')"
+        >
+          <!-- Outline icon so the stroke weight matches the + and − text.
+               rotate-ccw from Lucide (ISC license), https://lucide.dev -->
+          <svg
+            class="reset-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
       </li>
       <li class="control-item">
         <label
@@ -136,7 +159,7 @@ const props = defineProps({
 })
 
 // send state back to WaterCycle
-const emit = defineEmits(['zoom-in', 'zoom-out', 'set-language', 'set-interactive', 'set-level'])
+const emit = defineEmits(['zoom-in', 'zoom-out', 'zoom-reset', 'set-language', 'set-interactive', 'set-level'])
 
 const languageValue = computed({
   get: () => props.selectedLanguage,
@@ -157,9 +180,18 @@ const zoomLabel = computed(() => (props.inEnglish ? 'Zoom:' : 'Acercar:'))
 const languageLabel = computed(() => (props.inEnglish ? 'Language:' : 'Idioma:'))
 const zoomInLabel = computed(() => (props.inEnglish ? 'Zoom in' : 'Acercar'))
 const zoomOutLabel = computed(() => (props.inEnglish ? 'Zoom out' : 'Alejar'))
+const zoomResetLabel = computed(() => (props.inEnglish ? 'Reset zoom' : 'Restablecer el zoom'))
 </script>
 
 <style scoped lang="scss">
+// Same height as one line of the + and − text (line-height 1.2) so the reset
+// button box matches theirs. The narrow width lets min-width set the box width.
+.reset-icon {
+  display: block;
+  width: 0.8em;
+  height: 1.2em;
+}
+
 // Plain switch (no button box) so the track can be larger.
 .interactivity-switch {
   display: inline-flex;

@@ -19,6 +19,9 @@ Here we track upcoming changes.
 ### Changed 
 - "Hold Ctrl or Cmd and scroll to zoom" instruction is hidden on mobile
 - Diagram to be built from separate background, arrow, and label layers so labels and arrows can respond to the selected version
+
+### Added
+- Reset zoom button next to zoom controls
  
 ## [1.6.0] - 2026-03-01
 
